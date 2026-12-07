@@ -63,6 +63,8 @@ cp .env.example .env
 
 | Variable | Description | Example Placeholder |
 | --- | --- | --- |
+| `LINECRICKET_HOST` | PostgreSQL host for the configured database | `your-db-host` |
+| `LINECRICKET_DB_NAME` | Database name | `your-db-name` |
 | `LINECRICKET_USER` | PostgreSQL username for the configured database | `your-db-user` |
 | `LINECRICKET_PASSWORD` | PostgreSQL password for the configured database | `your-db-password` |
 | `DROPTRACK_USER` | Optional username for the secondary database entry in `.env.example` | `your-db-user` |

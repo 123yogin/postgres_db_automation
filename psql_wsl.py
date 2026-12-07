@@ -23,7 +23,7 @@ xvfb_process = None
 desktop_process = None
 
 # Output Directory - Default to local path for testing
-OUTPUT_DIR = os.getenv("OUTPUT_DIR", "/mnt/c/Users/yogin/OneDrive/Desktop/scripting/postgres_db_automation/output")
+OUTPUT_DIR = os.getenv("OUTPUT_DIR", os.path.join(os.path.expanduser("~"), "db_exports"))
 
 # Settings
 PAGE_SIZE_FIRST = 15
@@ -36,20 +36,20 @@ QUERY = "SELECT id, email, username, is_verified, is_active FROM users"
 # Database Connections
 DATABASES = [
     {
-        "name": "linecricket25",
+        "name": os.getenv("LINECRICKET_DB_NAME", ""),
         "folder": "LineCricket",
-        "host": "172.19.224.1",
+        "host": os.getenv("LINECRICKET_HOST", "localhost"),
         "port": 5432,
         "user": os.getenv("LINECRICKET_USER", "postgres"),
-        "password": os.getenv("LINECRICKET_PASSWORD", "postgres")
+        "password": os.getenv("LINECRICKET_PASSWORD", "")
     },
     # {
-    #     "name": "droptrackpwa",
+    #     "name": os.getenv("DROPTRACK_DB_NAME", ""),
     #     "folder": "DropTrack",
-    #     "host": "172.19.224.1",
+    #     "host": os.getenv("DROPTRACK_HOST", "localhost"),
     #     "port": 5432,
     #     "user": os.getenv("DROPTRACK_USER", "postgres"),
-    #     "password": os.getenv("DROPTRACK_PASSWORD", "postgres")
+    #     "password": os.getenv("DROPTRACK_PASSWORD", "")
     # }
 ]
 
